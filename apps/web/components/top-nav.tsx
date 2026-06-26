@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { IconMenu2 } from "@tabler/icons-react"
 
 import { cn } from "@workspace/ui/lib/utils"
@@ -32,7 +33,13 @@ export function TopNav({
 
   return (
     <header className="relative flex items-center justify-between gap-4 border-b px-4 py-3 md:px-6">
-      <NabdLogo />
+      <Link
+        href="/"
+        aria-label="Nabd — back to start"
+        className="rounded-2xl transition-opacity hover:opacity-80 focus-visible:opacity-80 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:outline-none"
+      >
+        <NabdLogo />
+      </Link>
 
       <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
         {MODES.map((mode) => {

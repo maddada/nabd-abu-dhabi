@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nabd Abu Dhabi — AI City Intelligence Copilot</title>
+<meta name="description" content="Nabd Abu Dhabi: a map-based AI copilot turning city data into confident decisions across five report lenses." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="css/styles.css" />
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader"><div class="loader-core"></div><span>Initializing Nabd…</span></div>
+
+<!-- Persistent 3D backdrop -->
+<canvas id="bg-canvas"></canvas>
+<div class="vignette"></div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="brand"><span class="brand-ar">نبض</span><span class="brand-en">NABD</span><small>ABU DHABI</small></div>
+  <nav><a href="#cinema">Story</a><a href="#console">Live Map</a><button class="ghost-btn" data-scroll-to="#console">Open Copilot</button></nav>
+</header>
+
+<!-- Progress rail -->
+<div class="progress-rail" aria-hidden="true">
+  <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+</div>
+
+<!-- ===== CINEMATIC STORY (9 acts mirroring the storyboard) ===== -->
+<main id="cinema">
+
+  <!-- 1 — Hero -->
+  <section class="act hero">
+    <div class="act-inner">
+      <span class="eyebrow">AI CITY INTELLIGENCE COPILOT</span>
+      <h1>Nabd<span class="ar-mark">Abu Dhabi</span></h1>
+      <p class="lede">Imagine if every planning decision in Abu Dhabi could be guided by AI — not just with data, but with <em>intelligence</em>.</p>
+      <div class="hero-cta">
+        <button class="primary-btn" data-scroll-to="#console">Explore the Map</button>
+        <button class="text-btn" data-scroll-to="#act-modes">See the five lenses ↓</button>
+      </div>
+    </div>
+    <img class="nabd-figure wave" src="assets/nabd.png" alt="Nabd, the AI city assistant" />
+  </section>
+
+  <!-- 2 — One experience -->
+  <section class="act split">
+    <div class="act-inner">
+      <span class="num">02</span>
+      <h2>One map. One copilot. One shared data engine.</h2>
+      <p>Nabd combines city data, community insights, land intelligence and investment signals into a single interactive map experience.</p>
+      <div class="flag-row">
+        <span class="flag" style="--c:#c084fc">High Public Need</span>
+        <span class="flag" style="--c:#38bdf8">High Investment Opportunity</span>
+        <span class="flag" style="--c:#fbbf24">High Tradeoff Complexity</span>
+      </div>
+      <p class="hint">Simply select a district…</p>
+    </div>
+  </section>
+
+  <!-- 3 — District snapshot -->
+  <section class="act split reverse">
+    <div class="act-inner">
+      <span class="num">03</span>
+      <h2>Click a district. Nabd explains what matters most.</h2>
+      <p>A live snapshot — population, growth, income, development — paired with Nabd's read on the district's biggest signal.</p>
+      <blockquote>"Community demand is increasing and investment activity is strong, but healthcare access remains underserved."</blockquote>
+    </div>
+    <div class="mock-card glass">
+      <div class="mock-head">AL REEM ISLAND <small>DISTRICT SNAPSHOT</small></div>
+      <div class="mock-grid">
+        <div><small>Population</small><b>96K</b></div><div><small>Growth</small><b>+24%</b></div>
+        <div><small>Avg Income</small><b>28K</b></div><div><small>Development</small><b class="hi">High</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 — Five lenses -->
+  <section class="act center" id="act-modes">
+    <div class="act-inner wide">
+      <span class="num">04</span>
+      <h2>From one click, five AI-powered decision lenses.</h2>
+      <div class="lens-grid">
+        <div class="lens" style="--c:#38bdf8"><b>District Decision Brief</b><small>Executive summary & key actions</small></div>
+        <div class="lens" style="--c:#c084fc"><b>Nabd Community Pulse</b><small>Public-good & resident insights</small></div>
+        <div class="lens" style="--c:#34d399"><b>Deal Memo Copilot</b><small>Investment case & opportunity</small></div>
+        <div class="lens" style="--c:#fbbf24"><b>Public Benefit Site Finder</b><small>Land & facility opportunity</small></div>
+        <div class="lens" style="--c:#60a5fa"><b>Tradeoff Copilot</b><small>Compare options & outcomes</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 — Reports -->
+  <section class="act center">
+    <div class="act-inner wide">
+      <span class="num">05</span>
+      <h2>Each lens turns complex city data into clear, actionable recommendations.</h2>
+      <p class="tagline">One district. Five intelligent perspectives.</p>
+    </div>
+  </section>
+
+  <!-- 6 — Ask anything -->
+  <section class="act split">
+    <div class="act-inner">
+      <span class="num">06</span>
+      <h2>Ask Nabd anything. Get intelligent answers.</h2>
+      <p>"Where is public intervention most needed?"</p>
+      <blockquote>"This neighbourhood has the highest service gap. A community clinic would significantly improve resident access."</blockquote>
+      <ol class="mini-rank"><li>Al Maqtaa / Mushrif <em>High Need</em></li><li>Al Reem North <em>High Need</em></li><li>Tourist Club Area <em>Medium</em></li></ol>
+    </div>
+    <img class="nabd-figure point" src="assets/nabd.png" alt="Nabd pointing to data" />
+  </section>
+
+  <!-- 7 — Compare -->
+  <section class="act split reverse">
+    <div class="act-inner">
+      <span class="num">07</span>
+      <h2>Compare options with confidence.</h2>
+      <p>"Compare building a clinic vs mixed-use retail." Nabd scores both on ROI, resident impact, infrastructure readiness, risk and confidence.</p>
+    </div>
+    <div class="mock-card glass compare">
+      <div class="cc"><span>CLINIC</span><span>MIXED-USE</span></div>
+      <div class="cr"><small>ROI (10Y)</small><b>Moderate</b><b class="good">High</b></div>
+      <div class="cr"><small>Resident impact</small><b class="good">Very High</b><b>High</b></div>
+      <div class="cr"><small>Risk</small><b class="good">Low</b><b>Medium</b></div>
+      <div class="cr"><small>Confidence</small><b class="good">High</b><b class="good">High</b></div>
+    </div>
+  </section>
+
+  <!-- 8 — Recommendation -->
+  <section class="act center">
+    <div class="act-inner">
+      <span class="num">08</span>
+      <div class="reco-badge">★ Recommended Action</div>
+      <h2 class="reco">Prioritize a mixed-use community facility near underserved amenities — it improves resident experience while preserving investment viability.</h2>
+    </div>
+  </section>
+
+  <!-- 9 — Outro -->
+  <section class="act center finale">
+    <div class="act-inner">
+      <div class="brand big"><span class="brand-ar">نبض</span><span class="brand-en">NABD</span><small>ABU DHABI</small></div>
+      <h2>Turning city data into confident decisions.</h2>
+      <button class="primary-btn" data-scroll-to="#console">Launch the Live Copilot ↓</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== INTERACTIVE CONSOLE ===== -->
+<section id="console">
+  <div class="console-head">
+    <div class="brand"><span class="brand-ar">نبض</span><span class="brand-en">NABD</span><small>LIVE COPILOT</small></div>
+    <p>Click a glowing district → switch lenses → ask Nabd.</p>
+  </div>
+  <div class="console-grid">
+    <!-- left: lenses -->
+    <aside class="panel rail-panel">
+      <h3>Report lenses</h3>
+      <div id="mode-rail"></div>
+    </aside>
+    <!-- center: map -->
+    <div class="panel map-panel">
+      <div id="map"></div>
+      <div class="map-legend">
+        <span style="--c:#c084fc">Public need</span>
+        <span style="--c:#38bdf8">Investment</span>
+        <span style="--c:#fbbf24">Tradeoff</span>
+      </div>
+    </div>
+    <!-- right: snapshot + report + chat -->
+    <aside class="panel info-panel">
+      <div id="snapshot" class="snapshot"></div>
+      <div id="report" class="report"></div>
+    </aside>
+  </div>
+
+  <div class="chat-dock panel">
+    <div class="chat-head"><div class="ava big"></div><b>Nabd</b><small>AI City Intelligence Copilot</small></div>
+    <div id="chat-log" class="chat-log"></div>
+    <div id="suggested" class="suggested"></div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" placeholder="Ask Nabd about this district…" autocomplete="off" />
+      <button type="submit" aria-label="Send">→</button>
+    </form>
+  </div>
+  <footer class="console-foot">Demo data: real district centroids + simulated parcels/signals tied to district data. Not official cadastral geometry.</footer>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
