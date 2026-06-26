@@ -76,6 +76,15 @@ export const MODES: Mode[] = [
 
 export const DEFAULT_MODE: ModeId = "decision"
 
+// Maps a UI mode to a natural-language hint that steers the backend copilot
+// toward the most relevant report mode (see apps/intelligence/api/copilot.py).
+export const MODE_FOCUS: Record<ModeId, string> = {
+  decision: "Prefer the district decision brief (executive synthesis).",
+  investing: "Prefer the deal memo lens (yield, risk, buyer profile).",
+  community: "Prefer the community pulse lens (amenity gaps, interventions).",
+  social: "Prefer the site finder / tradeoff lens (public-benefit sites and impact).",
+}
+
 export function getMode(id: ModeId): Mode {
   return MODES.find((m) => m.id === id) ?? MODES[0]!
 }

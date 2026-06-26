@@ -42,7 +42,7 @@ export function ChatBox({
           }
         }}
         placeholder={mode.tagline}
-        className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-zinc-400"
+        className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-[15px] font-medium leading-relaxed tracking-[-0.01em] text-zinc-800 outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-zinc-400/80"
       />
       <button
         type="button"

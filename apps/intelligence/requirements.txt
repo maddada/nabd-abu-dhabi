@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+numpy
+pytest
+httpx
+python-dateutil
+anthropic
+python-dotenv

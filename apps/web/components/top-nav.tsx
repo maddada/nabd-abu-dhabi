@@ -12,10 +12,10 @@ export function TopNav({
   onModeChange: (mode: ModeId) => void
 }) {
   return (
-    <header className="flex items-center justify-between gap-4 border-b px-6 py-3">
+    <header className="relative flex items-center gap-4 border-b px-6 py-3">
       <NabdLogo />
 
-      <nav className="flex items-center gap-1">
+      <nav className="absolute left-1/2 flex -translate-x-1/2 items-center gap-1">
         {MODES.map((mode) => {
           const isActive = mode.id === activeMode
           return (
