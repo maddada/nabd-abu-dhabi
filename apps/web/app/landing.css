@@ -157,10 +157,27 @@
     border-color: var(--sand);
     background: rgba(232, 184, 115, 0.08);
   }
+  & .nav-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    color: var(--muted);
+    transition: color 0.2s, background 0.2s;
+  }
+  & .nav-menu-btn:hover {
+    color: var(--parchment);
+    background: rgba(244, 239, 230, 0.06);
+  }
 
   @media (max-width: 760px) {
-    & .nav a:not(.nav-cta) {
+    & .nav-desktop {
       display: none;
+    }
+    & .nav-menu-btn {
+      display: flex;
     }
   }
 

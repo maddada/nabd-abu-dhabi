@@ -6,6 +6,7 @@ import { DEFAULT_MODE, getMode, type ModeId } from "@/lib/modes"
 import { TopNav } from "@/components/top-nav"
 import { MapCanvas } from "@/components/map-canvas"
 import { ChatBox } from "@/components/chat-box"
+import { NabdBot } from "@/components/nabd-bot"
 import { type ChatMessage } from "@/components/chat-thread"
 
 export function NabdApp() {
@@ -70,15 +71,17 @@ export function NabdApp() {
     <div className="flex h-svh flex-col">
       <TopNav activeMode={activeMode} onModeChange={setActiveMode} />
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 p-6">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 p-4 md:gap-4 md:p-6">
         <MapCanvas
           mode={mode}
-          onBotClick={handleBotClick}
           messages={messages}
           loading={loading}
           error={error}
         />
-        <ChatBox mode={mode} onSend={handleSend} />
+        <div className="relative">
+          <NabdBot onClick={handleBotClick} />
+          <ChatBox mode={mode} onSend={handleSend} />
+        </div>
       </main>
     </div>
   )

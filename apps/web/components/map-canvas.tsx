@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react"
 
-import { cn } from "@workspace/ui/lib/utils"
 import { type Mode } from "@/lib/modes"
 import { MAP_STYLES } from "@/lib/map-styles"
 import { useGoogleMaps } from "@/hooks/use-google-maps"
@@ -14,13 +13,11 @@ const DEFAULT_ZOOM = 12
 
 export function MapCanvas({
   mode,
-  onBotClick,
   messages,
   loading,
   error,
 }: {
   mode: Mode
-  onBotClick: () => void
   messages: ChatMessage[]
   loading: boolean
   error: string | null
@@ -68,34 +65,6 @@ export function MapCanvas({
           )}
         </div>
       )}
-
-      <style>{`
-        @keyframes nabd-float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-14px); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .nabd-bot-float { animation: none !important; }
-        }
-      `}</style>
-
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <button
-          type="button"
-          onClick={onBotClick}
-          aria-label="Start voice chat with Nabd"
-          title="Click to start a voice chat with Nabd"
-          className="nabd-bot-float pointer-events-auto cursor-pointer bg-transparent p-0 transition-transform duration-300 hover:scale-105 active:scale-95"
-          style={{ animation: "nabd-float 4s ease-in-out infinite" }}
-        >
-          <img
-            src="/nabd-bot.png"
-            alt="Nabd"
-            draggable={false}
-            className="h-44 w-auto select-none drop-shadow-[0_18px_30px_rgba(56,189,248,0.45)]"
-          />
-        </button>
-      </div>
 
       <ChatThread
         mode={mode}
