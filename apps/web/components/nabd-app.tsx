@@ -3,6 +3,7 @@
 import { useState } from "react"
 
 import { DEFAULT_MODE, getMode, type ModeId } from "@/lib/modes"
+import { AppBackground } from "@/components/app-background"
 import { TopNav } from "@/components/top-nav"
 import { MapCanvas } from "@/components/map-canvas"
 import { ChatBox } from "@/components/chat-box"
@@ -69,6 +70,7 @@ export function NabdApp() {
 
   return (
     <div className="flex h-svh flex-col">
+      <AppBackground />
       <TopNav activeMode={activeMode} onModeChange={setActiveMode} />
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 p-4 md:gap-4 md:p-6">
