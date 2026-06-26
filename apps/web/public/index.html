@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="css/styles.css" />
 <script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
@@ -26,7 +25,7 @@
 <!-- Top bar -->
 <header class="topbar">
   <div class="brand"><span class="brand-ar">نبض</span><span class="brand-en">NABD</span><small>ABU DHABI</small></div>
-  <nav><a href="#cinema">Story</a><a href="#console">Live Map</a><button class="ghost-btn" data-scroll-to="#console">Open Copilot</button></nav>
+  <nav><a href="#cinema">Story</a><a href="#act-modes">Lenses</a><button class="ghost-btn" data-nav="/app">Ask Nabd</button></nav>
 </header>
 
 <!-- Progress rail -->
@@ -46,7 +45,7 @@
       <h1>Nabd<span class="ar-mark">Abu Dhabi</span></h1>
       <p class="lede">Imagine if every planning decision in Abu Dhabi could be guided by AI — not just with data, but with <em>intelligence</em>.</p>
       <div class="hero-cta">
-        <button class="primary-btn" data-scroll-to="#console">Explore the Map</button>
+        <button class="primary-btn" data-nav="/app">Explore the Map</button>
         <button class="text-btn" data-scroll-to="#act-modes">See the five lenses ↓</button>
       </div>
     </div>
@@ -151,52 +150,11 @@
     <div class="act-inner">
       <div class="brand big"><span class="brand-ar">نبض</span><span class="brand-en">NABD</span><small>ABU DHABI</small></div>
       <h2>Turning city data into confident decisions.</h2>
-      <button class="primary-btn" data-scroll-to="#console">Launch the Live Copilot ↓</button>
+      <button class="primary-btn" data-nav="/app">Launch the Live Copilot</button>
     </div>
   </section>
 </main>
 
-<!-- ===== INTERACTIVE CONSOLE ===== -->
-<section id="console">
-  <div class="console-head">
-    <div class="brand"><span class="brand-ar">نبض</span><span class="brand-en">NABD</span><small>LIVE COPILOT</small></div>
-    <p>Click a glowing district → switch lenses → ask Nabd.</p>
-  </div>
-  <div class="console-grid">
-    <!-- left: lenses -->
-    <aside class="panel rail-panel">
-      <h3>Report lenses</h3>
-      <div id="mode-rail"></div>
-    </aside>
-    <!-- center: map -->
-    <div class="panel map-panel">
-      <div id="map"></div>
-      <div class="map-legend">
-        <span style="--c:#c084fc">Public need</span>
-        <span style="--c:#38bdf8">Investment</span>
-        <span style="--c:#fbbf24">Tradeoff</span>
-      </div>
-    </div>
-    <!-- right: snapshot + report + chat -->
-    <aside class="panel info-panel">
-      <div id="snapshot" class="snapshot"></div>
-      <div id="report" class="report"></div>
-    </aside>
-  </div>
-
-  <div class="chat-dock panel">
-    <div class="chat-head"><div class="ava big"></div><b>Nabd</b><small>AI City Intelligence Copilot</small></div>
-    <div id="chat-log" class="chat-log"></div>
-    <div id="suggested" class="suggested"></div>
-    <form id="chat-form" class="chat-form">
-      <input id="chat-input" type="text" placeholder="Ask Nabd about this district…" autocomplete="off" />
-      <button type="submit" aria-label="Send">→</button>
-    </form>
-  </div>
-  <footer class="console-foot">Demo data: real district centroids + simulated parcels/signals tied to district data. Not official cadastral geometry.</footer>
-</section>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

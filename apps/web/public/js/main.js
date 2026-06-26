@@ -1,5 +1,4 @@
 import { initScene } from "./scene.js";
-import { initConsole } from "./app.js";
 
 const scene = initScene(document.getElementById("bg-canvas"));
 
@@ -33,17 +32,14 @@ const dotIo = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 acts.forEach((a) => dotIo.observe(a));
 
-// Boot the interactive console once Leaflet is present.
-function boot() {
-  if (window.L) initConsole();
-  else setTimeout(boot, 120);
-}
-boot();
-
 // Smooth-scroll CTA
 document.querySelectorAll("[data-scroll-to]").forEach((b) =>
   b.addEventListener("click", () =>
     document.querySelector(b.dataset.scrollTo)?.scrollIntoView({ behavior: "smooth" })));
+
+// Navigate to the React copilot app
+document.querySelectorAll("[data-nav]").forEach((b) =>
+  b.addEventListener("click", () => { window.location.href = b.dataset.nav; }));
 
 // Loader fade
 window.addEventListener("load", () => document.body.classList.add("ready"));
